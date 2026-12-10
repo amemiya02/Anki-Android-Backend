@@ -3,6 +3,7 @@
 use std::{
     any::Any,
     panic::{catch_unwind, AssertUnwindSafe},
+    sync::OnceLock,
 };
 
 use anki::{
@@ -15,13 +16,15 @@ use anki_proto::{
 };
 use jni::{
     errors::ThrowRuntimeExAndDefault,
-    objects::{JByteArray, JClass, JObject},
+    objects::{Global, JByteArray, JClass, JObject},
     sys::{jint, jlong},
     Env, EnvUnowned,
 };
 use prost::Message;
 
 mod logging;
+
+static BYTE_ARRAY_CLASS: OnceLock<Global<JClass<'static>>> = OnceLock::new();
 
 #[no_mangle]
 pub unsafe extern "C" fn Java_net_ankiweb_rsdroid_NativeMethods_openBackend<'l>(
@@ -33,20 +36,21 @@ pub unsafe extern "C" fn Java_net_ankiweb_rsdroid_NativeMethods_openBackend<'l>(
 
     env.with_env(|env| -> jni::errors::Result<JObject<'l>> {
         let input = env.convert_byte_array(&args)?;
-        let result = init_backend(&input)
-            .map(|backend| {
-                let backend_ptr = Box::into_raw(Box::new(backend)) as i64;
-                Int64 { val: backend_ptr }.encode_to_vec()
-            })
-            .map_err(|err| {
-                BackendError {
-                    message: err,
-                    kind: backend_error::Kind::InvalidInput as i32,
-                    ..Default::default()
-                }
-                .encode_to_vec()
-            });
-        Ok(pack_result(result, env))
+        Ok(with_packed_result(env, || {
+            init_backend(&input)
+                .map(|backend| {
+                    let backend_ptr = Box::into_raw(Box::new(backend)) as i64;
+                    Int64 { val: backend_ptr }.encode_to_vec()
+                })
+                .map_err(|err| {
+                    BackendError {
+                        message: err,
+                        kind: backend_error::Kind::InvalidInput as i32,
+                        ..Default::default()
+                    }
+                    .encode_to_vec()
+                })
+        }))
     })
     .resolve::<ThrowRuntimeExAndDefault>()
 }
@@ -58,7 +62,12 @@ pub unsafe extern "C" fn Java_net_ankiweb_rsdroid_NativeMethods_closeBackend(
     args: jlong,
 ) {
     let raw = args as *mut Backend;
-    drop(Box::from_raw(raw));
+    if raw.is_null() {
+        return;
+    }
+    let _ = catch_unwind(AssertUnwindSafe(|| {
+        drop(Box::from_raw(raw));
+    }));
 }
 
 #[no_mangle]
@@ -70,7 +79,19 @@ pub unsafe extern "C" fn Java_net_ankiweb_rsdroid_NativeMethods_runMethodRaw<'l>
     method: jint,
     args: JByteArray,
 ) -> JObject<'l> {
-    let backend = to_backend(backend_ptr);
+    let Some(backend) = to_backend(backend_ptr) else {
+        return env
+            .with_env(|env| -> jni::errors::Result<JObject<'l>> {
+                let err = BackendError {
+                    message: "backend handle is null or closed".into(),
+                    kind: backend_error::Kind::InvalidInput as i32,
+                    ..Default::default()
+                }
+                .encode_to_vec();
+                Ok(pack_result(Err(err), env))
+            })
+            .resolve::<ThrowRuntimeExAndDefault>();
+    };
     let service: u32 = service as u32;
     let method: u32 = method as u32;
     env.with_env(|env| -> jni::errors::Result<JObject<'l>> {
@@ -82,8 +103,10 @@ pub unsafe extern "C" fn Java_net_ankiweb_rsdroid_NativeMethods_runMethodRaw<'l>
     .resolve::<ThrowRuntimeExAndDefault>()
 }
 
-unsafe fn to_backend(ptr: jlong) -> &'static mut Backend {
-    &mut *(ptr as *mut Backend)
+/// Shared reference only: Kotlin calls `runMethodRaw` concurrently under a read
+/// lock (`ReentrantReadWriteLock.read`), so producing `&mut Backend` is UB.
+unsafe fn to_backend(ptr: jlong) -> Option<&'static Backend> {
+    (ptr as *const Backend).as_ref()
 }
 
 macro_rules! null_on_error {
@@ -110,8 +133,18 @@ where
 /// Pack Result<okBytes, errBytes> into jArray[okBytes, null] | jarray[null, errBytes] | null
 /// Null returned in case conversion to a jbyteArray fails (eg low mem),
 fn pack_result<'l>(result: Result<Vec<u8>, Vec<u8>>, env: &mut Env<'l>) -> JObject<'l> {
+    let byte_array_class = if let Some(cached) = BYTE_ARRAY_CLASS.get() {
+        cached
+    } else {
+        let local = null_on_error!(env.find_class(jni::jni_str!("[B")));
+        let global = null_on_error!(env.new_global_ref(local));
+        let _ = BYTE_ARRAY_CLASS.set(global);
+        match BYTE_ARRAY_CLASS.get() {
+            Some(cached) => cached,
+            None => return JObject::null(),
+        }
+    };
     // create the outer 2-element array; elements default to null
-    let byte_array_class = null_on_error!(env.find_class(jni::jni_str!("[B")));
     let outer_array = null_on_error!(env.new_object_array(2, byte_array_class, JObject::null()));
     // pack return/error into bytearrays
     match result {
