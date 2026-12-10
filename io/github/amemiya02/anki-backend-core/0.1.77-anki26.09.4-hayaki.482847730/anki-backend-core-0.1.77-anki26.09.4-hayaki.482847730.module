@@ -1,0 +1,151 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.amemiya02",
+    "module": "anki-backend-core",
+    "version": "0.1.77-anki26.09.4-hayaki.482847730",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.protobuf",
+          "module": "protobuf-kotlin-lite",
+          "version": {
+            "requires": "4.36.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "anki-backend-core-0.1.77-anki26.09.4-hayaki.482847730.jar",
+          "url": "anki-backend-core-0.1.77-anki26.09.4-hayaki.482847730.jar",
+          "size": 4428366,
+          "sha512": "d70dc36d18af22297bfb3a63a95347ffc0676430c758554557b7fd83ae81380e9b0d0c17a2768a2890fc689ff8d0c4d9fc1323dabd8e9408389d4ffb61a717ab",
+          "sha256": "f54dcdeb9bfdc7b0b88856bb592b0179efb115b05f0ae021ea6c763a19c95634",
+          "sha1": "965c027853f6769d369c9bcac87a234f090d2611",
+          "md5": "1f4f8ab64cbbae386746139c9b43736c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "1.7.36"
+          }
+        },
+        {
+          "group": "com.google.protobuf",
+          "module": "protobuf-kotlin-lite",
+          "version": {
+            "requires": "4.36.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.12.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "anki-backend-core-0.1.77-anki26.09.4-hayaki.482847730.jar",
+          "url": "anki-backend-core-0.1.77-anki26.09.4-hayaki.482847730.jar",
+          "size": 4428366,
+          "sha512": "d70dc36d18af22297bfb3a63a95347ffc0676430c758554557b7fd83ae81380e9b0d0c17a2768a2890fc689ff8d0c4d9fc1323dabd8e9408389d4ffb61a717ab",
+          "sha256": "f54dcdeb9bfdc7b0b88856bb592b0179efb115b05f0ae021ea6c763a19c95634",
+          "sha1": "965c027853f6769d369c9bcac87a234f090d2611",
+          "md5": "1f4f8ab64cbbae386746139c9b43736c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "anki-backend-core-0.1.77-anki26.09.4-hayaki.482847730-sources.jar",
+          "url": "anki-backend-core-0.1.77-anki26.09.4-hayaki.482847730-sources.jar",
+          "size": 1470306,
+          "sha512": "ab1881f701b2088e8493280a0aa3d46311e3476fc98c5c6141556e8a3721134e93d6286974ba4b3d3bb7852b8b75da98c5d76d131b915bdd03c1a73310664bd2",
+          "sha256": "8820d995182bfd3b51af7f48f1b15ad00367c6ef6f99a390d34ebf74c91a626c",
+          "sha1": "d626cfb88aa72dbe88bc28703e4b7d8ce1f4e627",
+          "md5": "b98706c6e140e3c9cc0208f5d44ed59e"
+        }
+      ]
+    }
+  ]
+}
