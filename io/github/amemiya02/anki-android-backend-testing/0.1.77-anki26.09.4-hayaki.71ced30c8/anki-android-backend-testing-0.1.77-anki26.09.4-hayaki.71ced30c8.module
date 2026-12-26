@@ -1,0 +1,93 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.amemiya02",
+    "module": "anki-android-backend-testing",
+    "version": "0.1.77-anki26.09.4-hayaki.71ced30c8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "anki-android-backend-testing-0.1.77-anki26.09.4-hayaki.71ced30c8.jar",
+          "url": "anki-android-backend-testing-0.1.77-anki26.09.4-hayaki.71ced30c8.jar",
+          "size": 10231336,
+          "sha512": "7110de989bae8349c0bb6404b58f4c942f4e752262e27341bc82ae965b31aa0e3e3dcb8ba64bf29b4945a18cad9ccc03b307fd8f0351a76b813b3af9da487849",
+          "sha256": "4602a1da6bd92053a00562bcba238977d9002704007a276e6fa4a851ea2033a9",
+          "sha1": "1b059823325dad9a2f7af9b75a0a252d6d08753e",
+          "md5": "11588b9f4461f603ee6717fe7027b4ea"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 11,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "anki-android-backend-testing-0.1.77-anki26.09.4-hayaki.71ced30c8.jar",
+          "url": "anki-android-backend-testing-0.1.77-anki26.09.4-hayaki.71ced30c8.jar",
+          "size": 10231336,
+          "sha512": "7110de989bae8349c0bb6404b58f4c942f4e752262e27341bc82ae965b31aa0e3e3dcb8ba64bf29b4945a18cad9ccc03b307fd8f0351a76b813b3af9da487849",
+          "sha256": "4602a1da6bd92053a00562bcba238977d9002704007a276e6fa4a851ea2033a9",
+          "sha1": "1b059823325dad9a2f7af9b75a0a252d6d08753e",
+          "md5": "11588b9f4461f603ee6717fe7027b4ea"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "anki-android-backend-testing-0.1.77-anki26.09.4-hayaki.71ced30c8-sources.jar",
+          "url": "anki-android-backend-testing-0.1.77-anki26.09.4-hayaki.71ced30c8-sources.jar",
+          "size": 10223990,
+          "sha512": "d03d670208a4b711cd5df32fa9591886e30a9ea0750226981b3dccdca40d41c0f3771f72b804730597fad47efedddfd081beb492e9e2ec2347a6e4840aff646b",
+          "sha256": "c051cdf1255150946da15033a645def23fd992a8aa7c323d6d3308dec3ecba60",
+          "sha1": "f6b1bf3bc04d5d4c0a7169984774e8f3d66d24ce",
+          "md5": "57cba1d19123e6da9f8f2ac418f8f353"
+        }
+      ]
+    }
+  ]
+}
